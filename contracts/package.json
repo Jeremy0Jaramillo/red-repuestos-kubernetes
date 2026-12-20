@@ -1,0 +1,14 @@
+{
+  "name": "red-repuestos-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network besu"
+  },
+  "devDependencies": {
+    "hardhat": "2.28.0",
+    "@nomicfoundation/hardhat-toolbox": "5.0.0",
+    "dotenv": "^16.4.7"
+  }
+}

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trazabilidad-api
+  namespace: red-repuestos
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: trazabilidad-api
+  template:
+    metadata:
+      labels:
+        app: trazabilidad-api
+    spec:
+      containers:
+        - name: api
+          image: red-repuestos-api:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: trazabilidad-config
+            - secretRef:
+                name: trazabilidad-demo-secret
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

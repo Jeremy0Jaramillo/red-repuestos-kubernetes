@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trazabilidad-config
+  namespace: red-repuestos
+data:
+  APP_ENV: "development"
+  BLOCKCHAIN_RPC_URL: "http://besu:8545"
+  DEMO_CHANGE: "config-inicial"
