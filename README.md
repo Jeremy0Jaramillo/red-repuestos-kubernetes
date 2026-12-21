@@ -1,8 +1,8 @@
 # Red-Repuestos: orquestación blockchain con Kubernetes
 
-Práctica con Minikube, Hyperledger Besu y una API Node.js de tres réplicas. Incluye el contrato Solidity `SparePartsTraceability`.
+Práctica con Minikube, Hyperledger Besu y una API Node.js de tres réplicas. El contrato Solidity `SparePartsTraceability` es solo un ejemplo sobre mi caso práctico para el trabajo final de la especialidad.
 
-> **Alcance honesto del laboratorio:** el Deployment de Besu levanta un único nodo en red `dev`; las tres réplicas son instancias de la API, no tres validadores blockchain. La API consulta el nodo por JSON-RPC (`eth_chainId`, `eth_blockNumber`, `web3_clientVersion`). El contrato se compila y se puede desplegar por separado mediante Hardhat. No se afirma que el contrato esté desplegado hasta ejecutar y verificar ese paso.
+> **Alcance honesto del laboratorio:** el Deployment de Besu levanta un único nodo en red `dev`; las tres réplicas son instancias de la API, no tres validadores blockchain. La API consulta el nodo por JSON-RPC (`eth_chainId`, `eth_blockNumber`, `web3_clientVersion`). El contrato se compila y se puede desplegar por separado mediante Hardhat.
 
 ## Arquitectura
 
@@ -112,7 +112,7 @@ Verificar el nuevo valor:
 Invoke-RestMethod http://localhost:8080/config
 ```
 
-Si el `port-forward` se interrumpió, vuelve a ejecutarlo. La respuesta debe mostrar `config-cambio-02`. Estos son cambios de Kubernetes; no deben confundirse con transacciones del contrato.
+Si el `port-forward` se interrumpió (por editar la configuración mientras está encendido). La respuesta debe mostrar `config-cambio-02`. Estos son cambios de Kubernetes; no deben confundirse con transacciones del contrato.
 
 ## 6. Compilar el contrato Solidity
 
@@ -122,7 +122,7 @@ npm install
 npm run compile
 ```
 
-Para desplegarlo en Besu se necesita un firmante de laboratorio con fondos en la red `dev`. No agregues una clave privada real al repositorio. Configura `BESU_RPC_URL` y `DEPLOYER_PRIVATE_KEY` solo con una clave de prueba apropiada para la configuración de génesis que uses. La red `dev` y las cuentas de prueba no son aptas para producción.
+Para desplegarlo en Besu se necesita un firmante de laboratorio con fondos en la red `dev`. Se debe configurar `BESU_RPC_URL` y `DEPLOYER_PRIVATE_KEY` solo con una clave de prueba apropiada para la configuración de génesis que se use.
 
 ## 7. Logs y evidencias
 
@@ -134,7 +134,7 @@ kubectl get events -n red-repuestos --sort-by=.metadata.creationTimestamp
 kubectl get pvc -n red-repuestos
 ```
 
-## Captura evidencia real de:
+## Captura de evidencias:
 ### 1. `kubectl get nodes` con el nodo `Ready`.
 <img width="666" height="76" alt="Screenshot 2026-12-20 173542" src="https://github.com/user-attachments/assets/721fe3ad-fc84-44d0-8375-fe4cbe79ad7c" />
 
