@@ -1,6 +1,6 @@
 # Red-Repuestos: orquestación blockchain con Kubernetes
 
-Laboratorio académico con Minikube, Hyperledger Besu y una API Node.js de tres réplicas. Incluye el contrato Solidity `SparePartsTraceability`.
+Práctica con Minikube, Hyperledger Besu y una API Node.js de tres réplicas. Incluye el contrato Solidity `SparePartsTraceability`.
 
 > **Alcance honesto del laboratorio:** el Deployment de Besu levanta un único nodo en red `dev`; las tres réplicas son instancias de la API, no tres validadores blockchain. La API consulta el nodo por JSON-RPC (`eth_chainId`, `eth_blockNumber`, `web3_clientVersion`). El contrato se compila y se puede desplegar por separado mediante Hardhat. No se afirma que el contrato esté desplegado hasta ejecutar y verificar ese paso.
 
@@ -134,16 +134,28 @@ kubectl get events -n red-repuestos --sort-by=.metadata.creationTimestamp
 kubectl get pvc -n red-repuestos
 ```
 
-Captura evidencia real de:
-1. `kubectl get nodes` con el nodo `Ready`.
-2. `kubectl get pods` con tres Pods de API `Running` y Besu `Running`.
-3. `kubectl get pvc` con estado `Bound`.
-4. Respuesta de `/blockchain` con `connected: true`.
-5. Antes y después del cambio del ConfigMap.
-6. Salida de `kubectl rollout status`.
-7. Logs de API y Besu.
+## Captura evidencia real de:
+### 1. `kubectl get nodes` con el nodo `Ready`.
+<img width="666" height="76" alt="Screenshot 2026-12-20 173542" src="https://github.com/user-attachments/assets/721fe3ad-fc84-44d0-8375-fe4cbe79ad7c" />
 
-No inventes ni edites resultados de comandos: toma capturas del entorno ejecutado.
+### 2. `kubectl get pods` con tres Pods de API `Running` y Besu `Running`.
+<img width="881" height="122" alt="image" src="https://github.com/user-attachments/assets/d1d1f6a7-f862-407e-ad85-68ad688f5a9d" />
+
+### 3. `kubectl get pvc` con estado `Bound`.
+<img width="1415" height="62" alt="image" src="https://github.com/user-attachments/assets/42512752-9bd2-4451-8d24-004428301f0b" />
+
+### 4. Respuesta de `/blockchain` con `connected: true`.
+<img width="1223" height="252" alt="Screenshot 2026-12-20 180017" src="https://github.com/user-attachments/assets/bd18b707-8651-43e2-9fb1-6e51323888da" />
+
+### 5. Antes y después del cambio del ConfigMap.
+<img width="1887" height="461" alt="Screenshot 2026-12-20 181335" src="https://github.com/user-attachments/assets/ba1bb4f3-cc14-4992-8306-e42650c115f8" />
+<img width="1177" height="161" alt="Screenshot 2026-12-20 181552" src="https://github.com/user-attachments/assets/ed67ed3e-e705-487c-aec0-bd6f5430fdf4" />
+
+### 6. Salida de `kubectl rollout status`.
+<img width="1467" height="185" alt="image" src="https://github.com/user-attachments/assets/8bfc1392-6e2d-44a5-841d-cf7eebe7cf98" />
+
+### 7. Logs de API y Besu.
+<img width="1258" height="367" alt="image" src="https://github.com/user-attachments/assets/4c5823a1-19af-4469-965d-5bb4ec2724a6" />
 
 ## Persistencia, escalabilidad y seguridad
 
